@@ -1,14 +1,14 @@
-package ec.edu.uce.pa.grupo.u2.pedidos.model;
+package ec.edu.uce.pa.grupo.u2.pedidos.domain.model;
 
 import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
+//import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
-@Entity //que esta clase es administrada por Jakarta Persistence API (JPA) y se mapeara a una tabla en la base de datos
+//@Entity //que esta clase es administrada por Jakarta Persistence API (JPA) y se mapeara a una tabla en la base de datos
 @Table(name = "facturas") //especifica el nombre de la tabla en la base de datos a la que se mapeara esta entidad
 public class Factura {
 

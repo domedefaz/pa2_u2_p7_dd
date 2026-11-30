@@ -1,4 +1,4 @@
-package ec.edu.uce.pa.grupo.u2.pedidos.model;
+package ec.edu.uce.pa.grupo.u2.pedidos.domain.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -18,15 +18,19 @@ public class Cliente {
     @Column(name = "clie_id") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
     private Integer id;
 
-    @Column(name = "clie_identificacion") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
-    private String identificacion;
+    @Column(name = "clie_cedula") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    private String cedula;
 
     @Column(name = "clie_nombre") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
     private String nombre;
 
+    @Column(name = "clie_apellido") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    private String apellido;
+
     @Column(name = "clie_correo") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
     private String correo;
 
+    // Getters and Setters
     public Integer getId() {
         return id;
     }
@@ -35,12 +39,12 @@ public class Cliente {
         this.id = id;
     }
 
-    public String getIdentificacion() {
-        return identificacion;
+    public String getCedula() {
+        return cedula;
     }
 
-    public void setIdentificacion(String identificacion) {
-        this.identificacion = identificacion;
+    public void setCedula(String cedula) {
+        this.cedula = cedula;
     }
 
     public String getNombre() {
@@ -49,6 +53,14 @@ public class Cliente {
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
+    }
+
+    public String getApellido() {
+        return apellido;
+    }
+
+    public void setApellido(String apellido) {
+        this.apellido = apellido;
     }
 
     public String getCorreo() {

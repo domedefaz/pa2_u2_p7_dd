@@ -1,4 +1,4 @@
-package ec.edu.uce.pa.grupo.u2.pedidos.model;
+package ec.edu.uce.pa.grupo.u2.pedidos.domain.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -18,32 +18,25 @@ public class Producto {
     @Column(name = "prod_id") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
     private Integer id;
 
-    @Column(name = "prod_codigo") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
-    private String codigo;
-
     @Column(name = "prod_nombre") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
     private String nombre;
 
-    @Column(name = "prod_precio") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
-    private Double precio;
+    @Column(name = "prod_precio_unitario") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    private Double precioUnitario;
 
     @Column(name = "prod_stock") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
     private Integer stock;
 
+    @Column(name = "prod_categoria") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    private String categoria;
+
+    // Getters and Setters
     public Integer getId() {
         return id;
     }
 
     public void setId(Integer id) {
         this.id = id;
-    }
-
-    public String getCodigo() {
-        return codigo;
-    }
-
-    public void setCodigo(String codigo) {
-        this.codigo = codigo;
     }
 
     public String getNombre() {
@@ -54,12 +47,12 @@ public class Producto {
         this.nombre = nombre;
     }
 
-    public double getPrecio() {
-        return precio;
+    public Double getPrecioUnitario() {
+        return precioUnitario;
     }
 
-    public void setPrecio(double precio) {
-        this.precio = precio;
+    public void setPrecioUnitario(Double precioUnitario) {
+        this.precioUnitario = precioUnitario;
     }
 
     public Integer getStock() {
@@ -68,5 +61,13 @@ public class Producto {
 
     public void setStock(Integer stock) {
         this.stock = stock;
+    }
+
+    public String getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(String categoria) {
+        this.categoria = categoria;
     }
 }
