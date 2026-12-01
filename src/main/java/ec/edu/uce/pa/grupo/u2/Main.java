@@ -18,7 +18,7 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
  
-        Optional<Pedido> readByNumberNamed = this.pedidoService.buscarPorNumeroNative("PED-0001");
+        Optional<Pedido> readByNumberNamed = this.pedidoService.buscarPorNumeroNamed("PED-0001");
         if (readByNumberNamed.isPresent()) {
             System.out.println("Pedido encontrado por SQL NATIVO: "
                     + readByNumberNamed.get());

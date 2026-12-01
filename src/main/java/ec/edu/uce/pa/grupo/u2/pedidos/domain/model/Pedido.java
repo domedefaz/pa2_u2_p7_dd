@@ -17,8 +17,8 @@ import jakarta.persistence.Table;
 */
 
 @NamedQueries ({
-    @NamedQuery(name = "Pedido.buscarPorFecha", query = "SELECT p FROM Pedido p WHERE p.fecha = :fecha"), // consulta para buscar pedidos por fecha
-    @NamedQuery (name = "Pedido.buscarPorPrecio", query = "SELECT p FROM Pedido p WHERE p.precio = :precio") // consulta para buscar pedidos por precio
+    @NamedQuery(name = "Pedido.buscarPorNumero", query = "SELECT p FROM Pedido p WHERE p.numero = :numero"), // consulta para buscar pedidos por numero
+    @NamedQuery (name = "Pedido.buscarPorProducto", query = "SELECT p FROM Pedido p WHERE p.producto = :producto") // consulta para buscar pedidos por producto
     
 })
 @Entity // esta clase es administrada por jakarta persistence API
