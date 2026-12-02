@@ -28,35 +28,9 @@ public class PedidoService {
         return this.pedidoRepository.readByNumber(numero);
     }
 
-    public Optional<Pedido> buscarPorNumeroNamed(String numero) {
-        return this.pedidoRepository.readByNumberNamed(numero);
-    }
-
-    public Optional<Pedido> buscarPorProductoNamed(String producto) {
-        return this.pedidoRepository.readByProductNamed(producto);
-    }
-
-    public Optional<Pedido> buscarPorNumeroNativeNamed(String numero) {
-        return this.pedidoRepository.readByNumberNamed(numero);
-    }
-
-    public Optional<Pedido> buscarPorProductoNativeNamed(String producto) {
-        return this.pedidoRepository.readByProductNamed(producto);
-    }
-
-
     public List<Pedido> readAll() {
 
         return this.pedidoRepository.readAll();
-    }
-
-    public Optional<Pedido> buscarPorNumeroNative(String numero) {
-        return this.pedidoRepository.readByNumberNative(numero);
-    }
-
-    public List<Pedido> readAllNative() {
-
-        return this.pedidoRepository.readAllNative();
     }
 
     public void actualizar(Pedido pedido) {
@@ -67,5 +41,35 @@ public class PedidoService {
         this.pedidoRepository.delete(id);
     }
 
+    // Native
+    public Optional<Pedido> buscarPorNumeroNative(String numero) {
+        return this.pedidoRepository.readByNumberNative(numero);
+    }
+
+    public List<Pedido> buscarTodoNative() {
+
+        return this.pedidoRepository.readAllNative();
+    }
+
+    // Named
+
+    public Optional<Pedido> buscarPorNumeroNamed(String numero) {
+        return this.pedidoRepository.readByNumberNamed(numero);
+    }
+
+    public Optional<Pedido> buscarPorProductoNamed(String producto) {
+
+        return this.pedidoRepository.readByProductNamed(producto);
+    }
+
+    // Named Native
+
+    public Optional<Pedido> buscarPorNumeroNamedNative(String numero) {
+        return this.pedidoRepository.readByNumberNamedNative(numero);
+    }
+
+    public Optional<Pedido> buscarPorProductoNamedNative(String producto) {
+        return this.pedidoRepository.readByProductNamedNative(producto);
+    }
 
 }
