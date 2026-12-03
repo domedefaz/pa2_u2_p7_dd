@@ -5,32 +5,37 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
-@Entity //que esta clase es administrada por Jakarta Persistence API (JPA) y se mapeara a una tabla en la base de datos
-@Table(name = "clientes") //especifica el nombre de la tabla en la base de datos a la que se mapeara esta entidad
+@NamedQueries({
+        @NamedQuery(name = "Cliente.buscarPorCedula", query = "SELECT c FROM Cliente c WHERE c.cedula = :cedula"),
+        @NamedQuery(name = "Cliente.buscarPorNombre", query = "SELECT c FROM Cliente c WHERE c.nombre = :nombre")
+})
+@Entity
+@Table(name = "clientes")
 public class Cliente {
 
-    @Id //indica que el atributo id es la clave primaria de la entidad
-    @SequenceGenerator(name = "cliente_seq", sequenceName = "cliente_seq_db", allocationSize = 1) //define un generador de secuencia para la clave primaria
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "cliente_seq") //indica que el valor del atributo id se generara automaticamente utilizando el generador de secuencia definido anteriormente
-    @Column(name = "clie_id") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    @Id
+    @SequenceGenerator(name = "cliente_seq", sequenceName = "cliente_seq_db", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "cliente_seq")
+    @Column(name = "clie_id")
     private Integer id;
 
-    @Column(name = "clie_cedula") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    @Column(name = "clie_cedula")
     private String cedula;
 
-    @Column(name = "clie_nombre") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    @Column(name = "clie_nombre")
     private String nombre;
 
-    @Column(name = "clie_apellido") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    @Column(name = "clie_apellido")
     private String apellido;
 
-    @Column(name = "clie_correo") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    @Column(name = "clie_correo")
     private String correo;
 
-    // Getters and Setters
     public Integer getId() {
         return id;
     }

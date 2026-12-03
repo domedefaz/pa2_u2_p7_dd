@@ -5,32 +5,37 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
-@Entity //que esta clase es administrada por Jakarta Persistence API (JPA) y se mapeara a una tabla en la base de datos
-@Table(name = "productos") //especifica el nombre de la tabla en la base de datos a la que se mapeara esta entidad
+@NamedQueries({
+        @NamedQuery(name = "Producto.buscarPorNombre", query = "SELECT p FROM Producto p WHERE p.nombre = :nombre"),
+        @NamedQuery(name = "Producto.buscarPorCategoria", query = "SELECT p FROM Producto p WHERE p.categoria = :categoria")
+})
+@Entity
+@Table(name = "productos")
 public class Producto {
 
-    @Id //indica que el atributo id es la clave primaria de la entidad
-    @SequenceGenerator(name = "producto_seq", sequenceName = "producto_seq_db", allocationSize = 1) //define un generador de secuencia para la clave primaria
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "producto_seq") //indica que el valor del atributo id se generara automaticamente utilizando el generador de secuencia definido anteriormente
-    @Column(name = "prod_id") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    @Id
+    @SequenceGenerator(name = "producto_seq", sequenceName = "producto_seq_db", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "producto_seq")
+    @Column(name = "prod_id")
     private Integer id;
 
-    @Column(name = "prod_nombre") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    @Column(name = "prod_nombre")
     private String nombre;
 
-    @Column(name = "prod_precio_unitario") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    @Column(name = "prod_precio_unitario")
     private Double precioUnitario;
 
-    @Column(name = "prod_stock") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    @Column(name = "prod_stock")
     private Integer stock;
 
-    @Column(name = "prod_categoria") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    @Column(name = "prod_categoria")
     private String categoria;
 
-    // Getters and Setters
     public Integer getId() {
         return id;
     }
