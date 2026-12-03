@@ -5,32 +5,37 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
-@Entity //que esta clase es administrada por Jakarta Persistence API (JPA) y se mapeara a una tabla en la base de datos
-@Table(name = "proveedores") //especifica el nombre de la tabla en la base de datos a la que se mapeara esta entidad
+@NamedNativeQueries({
+        @NamedNativeQuery(name = "Proveedor.buscarPorRazonSocialNamedNative", query = "SELECT * FROM proveedores p WHERE p.prov_razon_social = :razonSocial", resultClass = Proveedor.class),
+        @NamedNativeQuery(name = "Proveedor.buscarPorCiudadNamedNative", query = "SELECT * FROM proveedores p WHERE p.prov_ciudad = :ciudad", resultClass = Proveedor.class)
+})
+@Entity
+@Table(name = "proveedores")
 public class Proveedor {
 
-    @Id //indica que el atributo id es la clave primaria de la entidad
-    @SequenceGenerator(name = "proveedor_seq", sequenceName = "proveedor_seq_db", allocationSize = 1) //define un generador de secuencia para la clave primaria
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "proveedor_seq") //indica que el valor del atributo id se generara automaticamente utilizando el generador de secuencia definido anteriormente
-    @Column(name = "prov_id") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    @Id
+    @SequenceGenerator(name = "proveedor_seq", sequenceName = "proveedor_seq_db", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "proveedor_seq")
+    @Column(name = "prov_id")
     private Integer id;
 
-    @Column(name = "prov_razon_social") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    @Column(name = "prov_razon_social")
     private String razonSocial;
 
-    @Column(name = "prov_telefono") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    @Column(name = "prov_telefono")
     private String telefono;
 
-    @Column(name = "prov_direccion") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    @Column(name = "prov_direccion")
     private String direccion;
 
-    @Column(name = "prov_ciudad") //especifica el nombre de la columna en la tabla de la base de datos a la que se mapeara este atributo
+    @Column(name = "prov_ciudad")
     private String ciudad;
 
-    // Getters and Setters
     public Integer getId() {
         return id;
     }
@@ -70,4 +75,11 @@ public class Proveedor {
     public void setCiudad(String ciudad) {
         this.ciudad = ciudad;
     }
+
+    @Override
+    public String toString() {
+        return "Proveedor [id=" + id + ", razonSocial=" + razonSocial + ", telefono=" + telefono + ", direccion="
+                + direccion + ", ciudad=" + ciudad + "]";
+    }
+
 }
