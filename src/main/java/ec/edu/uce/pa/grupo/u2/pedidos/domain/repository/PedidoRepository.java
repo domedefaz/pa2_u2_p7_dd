@@ -23,6 +23,8 @@ public interface PedidoRepository {
 
     public List<Pedido> readAll();
 
+    public List<Pedido> readAllFiltros(String numero, String producto, Double precioMinimo);
+
     // buscar por numero Native
     public Optional<Pedido> readByNumberNative(String numero);
 
@@ -41,4 +43,5 @@ public interface PedidoRepository {
     // buscar por producto Named Native
     public Optional<Pedido> readByProductNamedNative(String producto);
 
+    public Optional<Pedido> readByNumberCriteria(String numero);
 }
