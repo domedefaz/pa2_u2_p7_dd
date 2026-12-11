@@ -3,28 +3,25 @@ package ec.edu.uce.pa.grupo.u2.pedidos.domain.model;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
-@Table(name = "auditorias")
+@Table(name = "auditoria")
 @Entity 
 public class Auditoria {
 
-    @Id 
-    @SequenceGenerator (name = "audi_seq", sequenceName = "audi_seq", allocationSize = 1)
-    @GeneratedValue ()
-    @Column (name = "aud_id")
+    @Id
+    @SequenceGenerator(name = "audi_seq", sequenceName = "audi_seq", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "audi_seq")
+    @Column(name = "audi_id") //nombre de la columna en la base de datos
     private Integer id;
-
-    @Column (name = "aud_id")
+    @Column (name = "audi_nombre_metodo") //nombre de la columna en la base de datos
     private String nombreMetodo;
-
-    @Column (name = "aud_id")
+    @Column (name = "audi_tiempo_ejecucion") //nombre de la columna en la base de datos
     private Long tiempoEjecucion;
-    
 
-    //SETTERS y GETTERS
     public Integer getId() {
         return id;
     }
@@ -44,7 +41,6 @@ public class Auditoria {
         this.tiempoEjecucion = tiempoEjecucion;
     }
 
-    
     
 
 }

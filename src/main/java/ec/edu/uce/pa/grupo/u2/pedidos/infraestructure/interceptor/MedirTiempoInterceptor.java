@@ -1,33 +1,35 @@
 package ec.edu.uce.pa.grupo.u2.pedidos.infraestructure.interceptor;
- 
+
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Auditoria;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.repository.AuditoriaRepository;
 import jakarta.inject.Inject;
 import jakarta.interceptor.AroundInvoke;
 import jakarta.interceptor.Interceptor;
 import jakarta.interceptor.InvocationContext;
- 
+
 @Interceptor
 @MedirTiempo
 public class MedirTiempoInterceptor {
 
-    @Inject 
+    @Inject
     private AuditoriaRepository auditoriaRepository;
-   
+
     @AroundInvoke
     public Object medirTiempo(InvocationContext context) throws Exception {
         long inicio = System.currentTimeMillis();
-        Object resultado = context.proceed();
+        try {
+            return context.proceed();
+        } finally {
+            long fin = System.currentTimeMillis();
+            long duracion = fin - inicio;
 
-        long fin = System.currentTimeMillis();
-        System.out.println("Tiempo de ejecución del método " + context.getMethod().getName() + ": " + (fin - inicio) + " ms");
-        
+            System.out.println(
+                    "Tiempo de ejecución del método " + context.getMethod().getName() + ": " + duracion + " ms");
 
-        Auditoria auditoria = new Auditoria();
-        auditoria.setNombreMetodo(context.getMethod().getName());
-        auditoria.setTiempoEjecucion(fin - inicio);
-        this.auditoriaRepository.create(auditoria);
-
-        return resultado;
+            Auditoria auditoria = new Auditoria();
+            auditoria.setNombreMetodo(context.getMethod().getName());
+            auditoria.setTiempoEjecucion(duracion);
+            this.auditoriaRepository.create(auditoria);
+        }
     }
 }

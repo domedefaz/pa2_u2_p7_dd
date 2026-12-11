@@ -13,32 +13,38 @@ public interface PedidoRepository {
     // Read por id
     public Optional<Pedido> read(Integer id);
 
+    // Buscar por num
+    public Optional<Pedido> readByNumber(String numero);
+
+    // namedQuery por numero
+    public Optional<Pedido> readByNumberNamed(String numero);
+
+    // namedQuery por Producto
+    public Optional<Pedido> readByProductNamed(String producto);
+    // namedQuery por numero
+
+    public Optional<Pedido> readByNumberNamedNative(String numero);
+
+    // namedQuery por Producto
+    public Optional<Pedido> readByProductNamedNative(String producto);
+
+    // Criteria por numero
+    public Optional<Pedido> readByNumberCriteria(String numero);
+
+    // Leer todo
+    public List<Pedido> readAll();
+
+    public List<Pedido> readAllFiltros(String numero, String producto, Double precioMinimo);
+
+    public Optional<Pedido> readByNumberNative(String numero);
+
+    // Leer todo()
+    public List<Pedido> readAllNative();
+
     // Update
     public void update(Pedido pedido);
 
     // Delete
     public void delete(Integer id);
-
-    public Optional<Pedido> readByNumber(String numero);
-
-    public List<Pedido> readAll();
-
-    // buscar por numero Native
-    public Optional<Pedido> readByNumberNative(String numero);
-
-    // buscar todos Native
-    public List<Pedido> readAllNative();
-
-    // busacra por numero Named
-    public Optional<Pedido> readByNumberNamed(String numero);
-
-    // buscar por producto named
-    public Optional<Pedido> readByProductNamed(String producto);
-
-    // buscar por numero Named Native
-    public Optional<Pedido> readByNumberNamedNative(String numero);
-
-    // buscar por producto Named Native
-    public Optional<Pedido> readByProductNamedNative(String producto);
 
 }
