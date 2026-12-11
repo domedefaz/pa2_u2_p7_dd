@@ -1,7 +1,6 @@
 package ec.edu.uce.pa.grupo.u2;
 
-import java.time.LocalDateTime;
-import java.util.Optional;
+import java.util.List;
 
 import ec.edu.uce.pa.grupo.u2.pedidos.application.PedidoService;
 import ec.edu.uce.pa.grupo.u2.pedidos.domain.model.Pedido;
@@ -16,62 +15,36 @@ public class Main implements QuarkusApplication {
     @Inject
     private PedidoService pedidoService;
 
-    @Override
-    public int run(String... args) throws Exception {
-
-        Pedido pedidoUno = new Pedido();
-        pedidoUno.setProducto("laptop");
-        pedidoUno.setPrecio(100.0);
-        pedidoUno.setFecha(LocalDateTime.now());
-        pedidoUno.setNumero("PED-0001");
-        this.pedidoService.guardar(pedidoUno);
-
-        // Named
-        Optional<Pedido> numeroNamed = this.pedidoService.buscarPorNumeroNamed("PED-0001");
-        if (numeroNamed.isPresent()) {
-            System.out.println("Pedido encontrado por numero: "
-                    + numeroNamed.get());
-        } else {
-            System.out.println("Pedido no encontrado por numero");
-        }
-
-        Optional<Pedido> productoNamed = this.pedidoService.buscarPorProductoNamed("laptop");
-        if (productoNamed.isPresent()) {
-            System.out.println("Pedido encontrado por producto: "
-                    + productoNamed.get());
-        } else {
-            System.out.println("Pedido no encontrado por producto");
-        }
-
-        // Named Native
-        Optional<Pedido> pedidoNumeroNamedNative = this.pedidoService.buscarPorNumeroNamedNative("PED-001");
-        if (pedidoNumeroNamedNative.isPresent()) {
-            System.out.println("Pedido encontrado por número : " + pedidoNumeroNamedNative.get());
-        } else {
-            System.out.println("Pedido no encontrado por número ");
-        }
-
-        Optional<Pedido> pedidoProductoNamedNative = this.pedidoService.buscarPorProductoNamedNative("laptop");
-        if (pedidoProductoNamedNative.isPresent()) {
-            System.out.println("Pedido encontrado por producto: " + pedidoProductoNamedNative.get());
-        } else {
-            System.out.println("Pedido no encontrado por producto ");
-        }
-
-        Optional <Pedido> pedidoByNumberCriteria = pedidoService.buscarPorNumeroCriteria("PED-001");
-       
-         if(pedidoByNumberCriteria.isPresent()){
-            System.out.println("Buscar por numero Criteria: "+ pedidoByNumberCriteria);
-         }else{
-            System.out.println("Pedido No encontrado");
-         }
-
-        return 0;
-
-    }
-
     public static void main(String[] args) {
         Quarkus.run(Main.class, args);
+    }
+
+    @Override
+    public int run(String... args) throws Exception {
+        System.out.println("Hello World");
+        /*
+         * Optional<Pedido> pedidoNumeroCriteria =
+         * this.pedidoService.buscarPorNumeroCriteria("PED-001");
+         * if (pedidoNumeroCriteria.isPresent()) {
+         * System.out.println("Pedido encontrado por número : " +
+         * pedidoNumeroCriteria.get());
+         * } else {
+         * System.out.println("Pedido no encontrado por número ");
+         * }
+         */
+
+        List<Pedido> pedidosFiltrados = this.pedidoService.buscarPorFiltros(null, null, null);
+        pedidosFiltrados.forEach(p -> System.out.println("Pedido encontrado : " + p));
+        List<Pedido> pedidosFiltrados1 = this.pedidoService.buscarPorFiltros(null, "Computadora2", 10.0);
+        pedidosFiltrados1.forEach(p -> System.out.println("Pedido encontrado : " + p));
+
+        List<Pedido> pedidosFiltrados2 = this.pedidoService.buscarPorFiltros("PED-001", null, 10.0);
+        pedidosFiltrados2.forEach(p -> System.out.println("Pedido encontrado : " + p));
+
+        List<Pedido> pedidosFiltrados3 = this.pedidoService.buscarPorFiltros("PED-001", "Computadora2", null);
+        pedidosFiltrados3.forEach(p -> System.out.println("Pedido encontrado : " + p));
+
+        return 0;
     }
 
 }

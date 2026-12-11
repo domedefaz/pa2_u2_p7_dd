@@ -28,11 +28,6 @@ public class PedidoService {
         return this.pedidoRepository.readByNumber(numero);
     }
 
-    public List<Pedido> readAll() {
-
-        return this.pedidoRepository.readAll();
-    }
-
     public void actualizar(Pedido pedido) {
         this.pedidoRepository.update(pedido);
     }
@@ -41,39 +36,46 @@ public class PedidoService {
         this.pedidoRepository.delete(id);
     }
 
-    // Native
+    public List<Pedido> buscarPorTodo() {
+        return this.pedidoRepository.readAll();
+    }
+
+    // native
     public Optional<Pedido> buscarPorNumeroNative(String numero) {
         return this.pedidoRepository.readByNumberNative(numero);
     }
 
-    public List<Pedido> buscarTodoNative() {
-
+    public List<Pedido> buscarPorTodoNative() {
         return this.pedidoRepository.readAllNative();
     }
 
-    // Named
-
+    // metodo para buscar por numero Named
     public Optional<Pedido> buscarPorNumeroNamed(String numero) {
         return this.pedidoRepository.readByNumberNamed(numero);
     }
 
+    // metodo para buscar por producto Named
     public Optional<Pedido> buscarPorProductoNamed(String producto) {
-
         return this.pedidoRepository.readByProductNamed(producto);
     }
 
-    // Named Native
-
+    // metodo para buscar por numero Named Native
     public Optional<Pedido> buscarPorNumeroNamedNative(String numero) {
         return this.pedidoRepository.readByNumberNamedNative(numero);
     }
 
+    // metodo para buscar por producto Named Native
     public Optional<Pedido> buscarPorProductoNamedNative(String producto) {
         return this.pedidoRepository.readByProductNamedNative(producto);
     }
 
+    // metodo para buscar por numero Criteria
     public Optional<Pedido> buscarPorNumeroCriteria(String numero) {
         return this.pedidoRepository.readByNumberCriteria(numero);
     }
 
+    // metodo con varios filtros
+    public List<Pedido> buscarPorFiltros(String numero, String producto, Double precioMinimo) {
+        return this.pedidoRepository.readAllFiltros(numero, producto, precioMinimo);
+    }
 }
